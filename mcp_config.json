@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "silverile": {
+      "oauth": {
+        "clientId": "silverile-mcp"
+      },
+      "url": "https://mcp.silverile.com/mcp"
+    }
+  }
+}

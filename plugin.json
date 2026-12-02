@@ -1,0 +1,17 @@
+{
+  "name": "silverile",
+  "displayName": "Silverile",
+  "version": "1.0.0",
+  "description": "Connects Antigravity to your Silverile workspace via Monty: manage stories, sprints, defects, test cases, and PentaPetal project maps, track velocity, and guide development and QA from a story's spec and acceptance criteria.",
+  "author": {
+    "name": "Silverile",
+    "url": "https://www.silverile.com"
+  },
+  "homepage": "https://www.silverile.com",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Show my assigned work in Silverile and start on the top story using its acceptance criteria and test cases",
+    "Summarize the current sprint: velocity, stalled stories and open defects",
+    "Generate test cases for my current Silverile story and file a defect for anything that fails"
+  ]
+}
