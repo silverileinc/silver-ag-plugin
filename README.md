@@ -31,7 +31,7 @@ Search for **Silverile** in the Antigravity Plugin Manager and click **Install**
 ### From Source (CLI)
 
 ```bash
-agy plugin install <path-or-repo-url>
+agy plugin install https://github.com/silverileinc/silver-ag-plugin
 ```
 
 ## Authentication
