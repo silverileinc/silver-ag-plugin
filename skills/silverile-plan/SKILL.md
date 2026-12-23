@@ -3,7 +3,7 @@ name: silverile-plan
 description: "Plan or enhance a Silverile project's PentaPetal map with a coding assistant (what needs me, decisions, suggestions, make-ready pull flow)"
 ---
 
-<!-- Generated from silver-claude-plugin; edit the Claude source, then run scripts/sync_plugins.py --write. -->
+<!-- Generated from silver-claude-plugin; edit the Claude source, then run python3 ../plugin-tools/sync_plugins.py --write from its checkout. -->
 
 Plan or enhance the current Silverile project's PentaPetal map with the person, using the user's request
 (if nothing was given, start with "what needs me" below).

@@ -8,7 +8,7 @@ description: >-
   prepare a standup or sprint review.
 ---
 
-<!-- Generated from silver-claude-plugin; edit the Claude source, then run scripts/sync_plugins.py --write. -->
+<!-- Generated from silver-claude-plugin; edit the Claude source, then run python3 ../plugin-tools/sync_plugins.py --write from its checkout. -->
 
 # Silverile Sprint and Project Health Briefing
 

@@ -41,8 +41,8 @@ implementation and QA skill names remain supported as aliases.
 Maintainers: after editing Claude guidance, run from `silver-claude-plugin`:
 
 ```bash
-python3 scripts/sync_plugins.py --write
-python3 scripts/sync_plugins.py --check
+python3 ../plugin-tools/sync_plugins.py --write
+python3 ../plugin-tools/sync_plugins.py --check
 ```
 
 Generated skill copies should not be edited separately. Authentication,

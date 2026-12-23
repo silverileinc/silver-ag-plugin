@@ -3,7 +3,7 @@ name: silverile-docs
 description: "Write a Silverile project's documents (how to run, architecture, decision records, example settings) from PentaPetal's brief"
 ---
 
-<!-- Generated from silver-claude-plugin; edit the Claude source, then run scripts/sync_plugins.py --write. -->
+<!-- Generated from silver-claude-plugin; edit the Claude source, then run python3 ../plugin-tools/sync_plugins.py --write from its checkout. -->
 
 Write the current Silverile project's documents into the repository, as the user requested
 (if no document was named, write all the documents the brief lists).

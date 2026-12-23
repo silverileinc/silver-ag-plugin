@@ -3,7 +3,7 @@ name: silverile-qa-verification
 description: "Verify (QA-test) a Silverile story or defect via the Silverile MCP server"
 ---
 
-<!-- Generated from silver-claude-plugin; edit the Claude source, then run scripts/sync_plugins.py --write. -->
+<!-- Generated from silver-claude-plugin; edit the Claude source, then run python3 ../plugin-tools/sync_plugins.py --write from its checkout. -->
 
 Verify the Silverile story or defect the user requested (if no number was given, ask which
 story/defect, or offer to fetch "my work" to pick one). This requires

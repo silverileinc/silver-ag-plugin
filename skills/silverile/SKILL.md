@@ -3,7 +3,7 @@ name: silverile
 description: Use when the user mentions Monty or asks to work with Silverile stories, defects, sprints, assignments, test cases, ideas, backlog changes, credentials, auth status, story-aware implementation/review, or planning and enhancing a project's PentaPetal map (what needs me, open decisions, suggestions, proposing map changes, features ready for a dev tool) through the Silverile MCP tools.
 ---
 
-<!-- Generated from silver-claude-plugin; edit the Claude source, then run scripts/sync_plugins.py --write. -->
+<!-- Generated from silver-claude-plugin; edit the Claude source, then run python3 ../plugin-tools/sync_plugins.py --write from its checkout. -->
 
 # Silverile
 
