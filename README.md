@@ -29,17 +29,56 @@ To develop or test code, open the relevant codebase in Antigravity and have its 
 
 ## Install
 
+Silverile is available for Antigravity from its [official GitHub repository](https://github.com/silverileinc/silver-ag-plugin). It is not yet listed in the Antigravity Marketplace. With the Antigravity CLI installed, run:
+
 ```bash
 agy plugin install https://github.com/silverileinc/silver-ag-plugin
+agy plugin list
 ```
+
+Confirm Silverile is enabled in the installed plugin list. For the full walkthrough, see the [Antigravity setup guide](https://www.silverile.com/antigravity-how-to).
 
 ## Connect your Silverile account
 
-Open **Plugins > Installed**, select **Silverile**, and sign in with your Silverile account when prompted. Access follows your account's project permissions.
+### 1. Open the plugin's Accounts tab
 
-Once connected, ask Monty to show your assigned work. If no project is selected, choose the Silverile project you want to work on.
+Open **Plugins > Installed** and select **Silverile**. Earlier Antigravity versions may label Plugins as **Customizations**. The **Added** label confirms the plugin is installed. Open **Accounts** and select **Sign in** on the silverile account card.
 
-To switch accounts or reconnect, use Silverile's connection controls in Antigravity.
+![Installed Silverile plugin with the Accounts tab selected and a Sign in button](assets/screenshots/silverile-plugin-accounts.png)
+
+### 2. Sign in to Silverile in your browser
+
+Complete sign-in on the Silverile page that opens. If an existing browser session signs you in automatically, check that it is the account you intend to use. Access follows that account's project permissions.
+
+![Silverile browser sign-in page](assets/screenshots/silverile-sign-in.png)
+
+### 3. Copy the authentication code
+
+After sign-in, Google Antigravity displays an authentication code. Select **Copy to clipboard**, then return to Antigravity. Use the code from your own sign-in session; the example code is masked in this screenshot.
+
+![Google Antigravity authentication page with the code masked and Copy to clipboard button visible](assets/screenshots/silverile-auth-code-masked.png)
+
+### 4. Paste the code and submit
+
+Back in Silverile's **Accounts** tab, paste the code into the field next to **Submit**, then select **Submit**. If the code is rejected or sign-in stalls, select **Restart sign-in** and repeat the browser sign-in with a newly issued code.
+
+![Silverile Accounts tab with a masked authentication code beside the Submit button](assets/screenshots/silverile-submit-code-masked.png)
+
+### 5. Confirm the connection
+
+Wait for the account card to show **CONNECTED** and a **Sign out** button.
+
+![Silverile Accounts tab showing CONNECTED status and a Sign out button](assets/screenshots/silverile-plugin-connected.png)
+
+Start a new conversation and ask:
+
+> Validate my Silverile connection and tell me which user and project are active.
+
+Confirm both before changing work. If no project is selected, ask Monty to list your available projects and choose the one you want.
+
+To switch accounts or reconnect, open the plugin's **Accounts** tab, select **Sign out**, then **Sign in**, and repeat the steps above.
+
+If you used the previous standalone MCP setup, verify the plugin's bundled connection first. Then disable only the old standalone Silverile entry in Antigravity's MCP server settings and start a new conversation to avoid duplicate connections.
 
 ## Things you can ask
 
