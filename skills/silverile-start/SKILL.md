@@ -13,8 +13,10 @@ workflow it returns exactly -- do not skip steps or improvise a different
 sequence. That includes: resolving the item (`get_story_for_development` for a
 story, `get_defect_for_development` for a defect), confirming scope before writing any code,
 kicking off (assign/sprint/status -- each previewed and confirmed
-individually), implementing on a branch, and reporting back with a remark
-before proposing any status change.
+individually; assign the dev and move the story to Development before writing
+any code), implementing on a branch, and reporting back with a remark, then
+moving the finished story to Testing (dev and QA assigned, preview, then
+confirm). A finished story left in Development is not done.
 
 If `get_story_for_development` returns a `specification` section with
 `linked: true`, build from that Feature's confirmed description and behaviors

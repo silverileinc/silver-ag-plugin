@@ -87,12 +87,17 @@ Three rules hold even before you read it:
   `answer_decision`, `settle_suggestion`) previews first and needs the person's
   approval before `confirm=true`. The pull flow is: Make Ready for Dev Tool (a
   person does it in PentaPetal), `get_ready_for_dev`, `get_story_for_development`
-  for each story, build, `report_implementation`, then test runs. On a second or
+  for each story, build, `report_implementation`, then test runs. A behavior with `fixThis` (in the package or the story's `map`) was
+  sent back by the person after they checked your last report against the code:
+  fix what it says first, then report again. On a second or
   later package, `changes` lists what was added, changed or removed since the one
   before and `storyStatus` says where each story stands now: build the added and
   changed behaviors, and also any behavior whose story is still in Backlog or
   Grooming (nothing was built for it yet); leave alone the ones already in
-  Development or Testing unless the person says otherwise. `people` names the
+  Development or Testing unless the person says otherwise. `replaces` lists new
+  behaviors the person confirmed take the place of earlier ones: change what the
+  earlier behavior built so it matches the new one, do not keep both, and say in
+  your report what you changed. `people` names the
   developer and QA owner picked when the feature was made ready; the stories are
   already assigned to them. A package also carries `code` (the folder to build in
   and what is already saved there), `howToRun` (when a run guide exists), the
@@ -101,8 +106,38 @@ Three rules hold even before you read it:
   `dependencies` (other features this one needs, with whether each is confirmed
   and handed over: check what you need from them exists before building on it).
   Anything listed under `openDecisions` is the person's to answer: ask them before
-  building what it affects. A behavior counts as verified only when its linked
-  test runs pass; your report is a claim, shown as one.
+  building what it affects. A behavior counts as tested only when its linked
+  test runs pass; your report is a claim, shown as one. After you report, the
+  person can check your report against the code in their folder: that reads
+  files, it does not run anything, so say plainly what you ran and what you did
+  not.
+
+## Writing a Project's Documents (PentaPetal gives the brief, you write the files)
+
+When the user asks to write the project's documentation, a how-to-run guide, an
+architecture overview, decision records, or an example settings file (such as
+`.env.example` or `application.properties.example`) -- **call
+`get_documentation` with topic `"project-documents"` first** and follow it.
+PentaPetal does not write documents into the person's code: call
+`get_documents_brief` (read only) and write the files yourself from it. Rules
+that hold even before you read the topic:
+- Never put a real value, key, password or token in any file; settings are names only.
+- Write the example settings file in the format that part's own stack uses.
+- Leave existing files alone unless the person asks you to change them.
+- Show what changed, and name each document you wrote in `report_implementation`
+  (words and file names only, never contents).
+- A document the person sent from PentaPetal (the brief's `requests`): do it, then
+  say what you did with `answer_document_request`.
+
+## Other Silverile guidance topics
+
+For anything the workflows above do not cover, call `get_documentation` with the
+matching topic instead of guessing how a tool works: `"monty-overview"`,
+`"monty-stories"`, `"monty-defects"`, `"monty-sprint"`, `"monty-test-cases"`,
+`"monty-analytics"` or `"monty-specification"`. The topics for development
+(`"start-development"`), QA (`"start-testing"`), planning (`"plan-with-claude"`),
+project documents (`"project-documents"`) and setup (`"getting-started"`) are
+named in their own sections.
 
 ## Core Workflow (general Silverile context)
 
@@ -161,7 +196,7 @@ Three rules hold even before you read it:
      Feature: a summary, what is not done, file names and the behavior ids
      covered -- words and file names only, never code or diffs. It previews
      first and needs the user's approval. It is a claim, not proof: behaviors
-     are verified only by passing test runs (`record_testcase_run`).
+     show as tested from passing test runs (`record_testcase_run`).
    - `validate_connection` when the user asks which Silverile user, project,
      or auth session is active. Do not expose keys or tokens.
    - Use the client's Silverile OAuth controls when the user asks to
@@ -178,16 +213,31 @@ Three rules hold even before you read it:
      results are wrong or out of date, instead of asking the user to edit it in
      the UI. Preview first (it shows current values and how many runs exist),
      then confirm. Deleting test cases is not available through MCP.
-   - `generate_testcases_for_story` only adds coverage for acceptance criteria
-     the story's existing test cases miss -- re-run it after criteria change,
-     and report the new `count`, `existingCount`, and `skippedCriteria`.
+   - Test cases: write them yourself; do not call Silverile AI for them. After
+     you create a story, or when asked to add test coverage, read the story's
+     acceptance criteria (`get_story`) and its existing test cases
+     (`get_testcases_for_story`), then write test cases (title, steps,
+     expected results) only for criteria they don't already cover. Save them
+     with `create_testcases_for_story` when that tool is available, otherwise
+     one at a time with `create_testcase_for_story` -- preview, then confirm.
+     Report what you added and which criteria were already covered.
+   - `generate_testcases_for_story` runs Silverile's own AI and uses the
+     company's Silverile AI tokens: use it only when the person asks for
+     Silverile AI to generate the test cases. It only adds coverage for
+     acceptance criteria the existing test cases miss; report the new `count`,
+     `existingCount`, and `skippedCriteria`.
 
 6. After implementation, verify against the Silverile item.
    - For story work, review the changed code against the acceptance criteria.
    - For defect fixes, tie the explanation back to observed behavior,
      expected behavior, root cause, and verification notes when available.
    - Log a remark on the item (`add_remark_to_story` / `add_remark_to_defect`)
-     summarizing what changed and why before proposing any status move.
+     summarizing what changed and why before any status move.
+   - Then move finished work on: make sure the item has a dev and a QA assignee
+     (ask the user who should test it if QA is missing, then `assign_work_item`),
+     and move a story to Testing with `update_story` (a defect to Fixed/In QA
+     with `update_defect`) -- preview, then confirm. A finished story left in
+     Development is not done.
    - If the story has a linked Specification Feature, also call
      `report_implementation` (summary, what is not done, file names, behaviors
      covered; never code).

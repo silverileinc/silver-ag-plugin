@@ -61,14 +61,16 @@ agy plugin validate --strict .
 ## Shared Silverile workflows
 
 Shared guidance is generated from `silver-claude-plugin`: Monty context,
-development, QA verification, sprint briefings, and PentaPetal planning.
+development, QA verification, sprint briefings, PentaPetal planning, and
+project documents (the agent writes them from `get_documents_brief`).
 The `silverile-sprint-briefing` skill produces read-only sprint/project
 summaries. Resolve signed-in identity from `authenticated_user` or
 `validate_connection`; never infer it from assignees or prior sessions.
 Development calls
 `get_documentation("start-development")` first; QA calls
 `get_documentation("start-testing")`; planning calls
-`get_documentation("plan-with-claude")`. The last topic name is shared by
+`get_documentation("plan-with-claude")`; documents call
+`get_documentation("project-documents")`. The plan topic name is shared by
 all clients despite its historical name. Apply returned guidance within
 the packaged execution boundaries and the user-authorized task. QA uses
 existing reviewed tests; missing dependencies are reported as blocked.
@@ -79,7 +81,7 @@ passing test runs provide verification. Never send source code or diffs in
 `report_implementation`. Code implementation and QA require codebase access.
 
 The `silverile` skill supplies shared context; `silverile-start`,
-`silverile-test`, and `silverile-plan` are workflow shortcuts. Existing
+`silverile-test`, `silverile-plan`, and `silverile-docs` are workflow shortcuts. Existing
 implementation and QA skill names remain supported as aliases.
 
 Maintainers: after editing Claude guidance, run from `silver-claude-plugin`:

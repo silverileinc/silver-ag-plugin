@@ -1,7 +1,7 @@
 {
   "name": "silverile",
   "displayName": "Silverile",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connects Antigravity to your Silverile workspace via Monty: manage stories, sprints, defects, test cases, and PentaPetal project maps, track velocity, and guide development and QA from a story's spec and acceptance criteria.",
   "author": {
     "name": "Silverile",
