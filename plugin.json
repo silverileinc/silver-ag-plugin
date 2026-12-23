@@ -1,14 +1,17 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "silverile",
   "displayName": "Silverile",
-  "version": "1.0.1",
-  "description": "Connects Antigravity to your Silverile workspace via Monty: manage stories, sprints, defects, test cases, and PentaPetal project maps, track velocity, and guide development and QA from a story's spec and acceptance criteria.",
+  "version": "1.0.2",
+  "description": "Manage Silverile stories, sprints, defects, test cases, and PentaPetal project maps with Monty. Guide development and QA using acceptance criteria.",
   "author": {
     "name": "Silverile",
     "url": "https://www.silverile.com"
   },
   "homepage": "https://www.silverile.com",
   "repository": "https://github.com/silverileinc/silver-ag-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["silverile", "monty", "agile", "sprints", "project-management", "testing"],
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Show my assigned work in Silverile and start on the top story using its acceptance criteria and test cases",

@@ -1,96 +1,57 @@
-# Silverile Plugin for Antigravity
+# Silverile for Antigravity
 
-Connects Antigravity to your [Silverile](https://www.silverile.com) workspace via the hosted Silverile MCP server (`https://mcp.silverile.com/mcp`).
+Bring your team's project context into Antigravity with Monty, the Silverile assistant. Pick up assigned work, build from agreed requirements, check the results, and report progress back to your team from the same conversation.
 
-## What You Can Do
+## What is Silverile?
 
-- **Work & Sprint Tracking:** List assigned stories and defects, summarize the current sprint, inspect burndown/burnup, velocity, commitment reliability, and stalled stories.
-- **Story & Defect Management:** Create, update, and assign stories and defects (with preview-before-save confirmation), add implementation remarks, and log time entries.
-- **Test Case Workflows:** Generate, list, update, and record test case runs with evidence.
-- **Development Context:** Pull a story's or defect's development specification, acceptance criteria, branches, and feature specs directly into your session.
+[Silverile](https://www.silverile.com) is an AI-native agile platform that connects project planning with the tools where developers build software. It brings together stories, acceptance criteria, sprints, defects, test cases, and delivery metrics so developers, QA, and project managers can work from shared project context.
 
-## Bundled Skills
+PentaPetal, Silverile's visual project map, organizes features, expected behaviors, and decisions before they move into development. Monty helps you work with that information in plain language.
 
-- **`silverile`** — Core Silverile context, authenticated identity checks, preview-before-save rules, and tool selection guidance.
-- **`monty`** — Assistant entry point when addressing Monty for assigned work, sprints, stories, defects, test cases, and project planning.
-- **`silverile-start`** (alias: `silverile-implement-story`) — Story and defect implementation workflow: loads development specs, feature context, and branches; verifies changes locally; then reports implementation, remarks, and status updates back to Silverile.
-- **`silverile-test`** (alias: `silverile-qa-verification`) — QA verification workflow: runs existing reviewed tests against acceptance criteria, records pass/fail/blocked runs with evidence, and files defects for failures.
-- **`silverile-plan`** — PentaPetal project map planning: reviews open decisions and suggestions, proposes map changes with preview/approval, and pulls features ready for development.
-- **`silverile-sprint-briefing`** — Read-only sprint review and standup briefing combining sprint progress, health metrics, stalled stories, defect metrics, velocity, and commitment reliability.
+## How this plugin helps
 
-## Prerequisites
+The plugin brings your Silverile requirements and sprint information into Antigravity, so you can work with your team’s latest information without copying it between tools.
 
-- An active [Silverile](https://www.silverile.com) account with access to at least one project.
+- **Find your next task.** See your assigned stories and defects, along with their requirements, acceptance criteria, and test cases.
+- **Build from agreed requirements.** Ask Antigravity to work on a story or fix a defect, then share implementation notes and progress updates with your team.
+- **Check what was built.** Review changes against acceptance criteria, run the tests available in your project, and record results or report defects.
+- **Prepare for standups and sprint reviews.** Get a summary of progress, stalled work, and open defects so you know what needs attention.
+- **Move plans forward.** Review decisions and suggestions on the PentaPetal map, pick up features ready to build, and write project documentation from the plan.
 
-## Installation
+You review proposed changes to stories, defects, and project plans before they are saved.
 
-### From the Antigravity Marketplace
+## What you need
 
-Search for **Silverile** in the Antigravity Plugin Manager and click **Install**.
+- Antigravity.
+- A Silverile account with access to a project.
 
-### From Source (CLI)
+To develop or test code, open the relevant codebase in Antigravity and have its test tools available.
+
+## Install
 
 ```bash
 agy plugin install https://github.com/silverileinc/silver-ag-plugin
 ```
 
-## Authentication
+## Connect your Silverile account
 
-This plugin uses OAuth (`clientId`: `silverile-mcp`) against `https://mcp.silverile.com/mcp`. On first use, Antigravity will prompt you to sign in to your Silverile account. Access is scoped to the projects and permissions of your signed-in account.
+Open **Plugins > Installed**, select **Silverile**, and sign in with your Silverile account when prompted. Access follows your account's project permissions.
 
-## Example Prompts
+Once connected, ask Monty to show your assigned work. If no project is selected, choose the Silverile project you want to work on.
 
-- *"Show my assigned work in Silverile and start on the top story using its acceptance criteria and test cases"*
-- *"Summarize the current sprint: velocity, stalled stories and open defects"*
-- *"Generate test cases for my current Silverile story and file a defect for anything that fails"*
+To switch accounts or reconnect, use Silverile's connection controls in Antigravity.
 
-## Validation (For Maintainers)
+## Things you can ask
 
-```bash
-agy plugin validate --strict .
-```
+| Goal | Example prompt |
+| --- | --- |
+| Choose your next task | "Hi Monty, show my assigned stories and defects." |
+| Implement a story | "Start work on story #42 using its acceptance criteria." |
+| Verify an implementation | "Verify story #42 against its acceptance criteria and test cases." |
+| Prepare a sprint briefing | "Summarize the current sprint, stalled stories, and open defects." |
+| Review the project plan | "Show what needs my attention on the PentaPetal map." |
+| Write project documentation | "Write a how-to-run guide from this project's PentaPetal brief." |
 
-## Links & Support
+## Support
 
-- **Website:** https://www.silverile.com
-- **Support:** https://www.silverile.com/support-sla
-- **Privacy Policy:** https://www.silverile.com/privacy
-- **Terms of Service:** https://www.silverile.com/customer-agreement
-
-<!-- silverile-shared-workflows:start -->
-## Shared Silverile workflows
-
-Shared guidance is generated from `silver-claude-plugin`: Monty context,
-development, QA verification, sprint briefings, PentaPetal planning, and
-project documents (the agent writes them from `get_documents_brief`).
-The `silverile-sprint-briefing` skill produces read-only sprint/project
-summaries. Resolve signed-in identity from `authenticated_user` or
-`validate_connection`; never infer it from assignees or prior sessions.
-Development calls
-`get_documentation("start-development")` first; QA calls
-`get_documentation("start-testing")`; planning calls
-`get_documentation("plan-with-claude")`; documents call
-`get_documentation("project-documents")`. The plan topic name is shared by
-all clients despite its historical name. Apply returned guidance within
-the packaged execution boundaries and the user-authorized task. QA uses
-existing reviewed tests; missing dependencies are reported as blocked.
-
-Map changes preview before confirmation. Pull features with `get_ready_for_dev`;
-do not promise push notifications. Report implementation as a claim; linked
-passing test runs provide verification. Never send source code or diffs in
-`report_implementation`. Code implementation and QA require codebase access.
-
-The `silverile` skill supplies shared context; `silverile-start`,
-`silverile-test`, `silverile-plan`, and `silverile-docs` are workflow shortcuts. Existing
-implementation and QA skill names remain supported as aliases.
-
-Maintainers: after editing Claude guidance, run from `silver-claude-plugin`:
-
-```bash
-python3 scripts/sync_plugins.py --write
-python3 scripts/sync_plugins.py --check
-```
-
-Generated skill copies should not be edited separately. Authentication,
-client IDs, manifests, and release versions remain platform-specific.
-<!-- silverile-shared-workflows:end -->
+[Support](https://www.silverile.com/support-sla) · [Privacy](https://www.silverile.com/privacy) · [Terms](https://www.silverile.com/customer-agreement)
