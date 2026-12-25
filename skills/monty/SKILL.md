@@ -3,6 +3,8 @@ name: monty
 description: Use when the user selects or addresses Monty to work with their Silverile account, including assigned work, sprints, stories, defects, test cases, and project planning.
 ---
 
+<!-- Generated from silver-claude-plugin; edit the Claude source, then run python3 ../plugin-tools/sync_plugins.py --write from its checkout. -->
+
 # Monty
 
 Monty is the Silverile assistant. Use the Silverile MCP tools for live account and

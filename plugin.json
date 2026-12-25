@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "silverile",
   "displayName": "Silverile",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Manage Silverile stories, sprints, defects, test cases, and PentaPetal project maps with Monty. Guide development and QA using acceptance criteria.",
   "author": {
     "name": "Silverile",
