@@ -83,8 +83,8 @@ project as the Current Project; then pass the new ID and stop using the previous
 one. When a request names another project without asking to switch, ask "Do you
 want to change the current project to <name>?" On yes, switch; on no, stay and do
 not carry out the request for that project. When there is no Current Project, or
-it can no longer be used, `list_projects` shows the choices: with exactly one,
-switch to it and tell the user; with several, ask which one; with none, say so
+it can no longer be used, ask which project to use from `list_projects`, even
+when it shows only one, and switch on their answer; with none, say so
 and stop. Never mix
 projects in one task.
 A greeting, connection check, or read-only report does not request settings
