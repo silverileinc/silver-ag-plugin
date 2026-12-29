@@ -109,8 +109,18 @@ When sharing progress in Silverile is requested or agreed:
   performed and authorized for recording. Include passes, failures, and blocked
   checks accurately under the tool's preview/confirmation contract.
 
-Explain any proposed Testing, Fixed, or In QA move and missing QA assignment.
-Apply it only when requested and approved, using current lookup values and
+When implementation of a story is finished and it is not in Testing yet, end by
+asking one question, before offering any other work: whether to move it to
+Testing and, if it has no QA assignee, who should test it
+(`list_project_team_members` names the choices). In the same message, say if a
+test case failed or is on hold, or if the code is not committed or deployed,
+because QA may not be able to test it. Then preview the QA assignment and the
+status change, ask once for approval, and confirm the assignment first and the
+status second; a no-QA warning on the status preview is expected until the
+assignment is saved. Do not ask while work is still in progress.
+
+For a finished defect, explain the proposed Fixed or In QA move and any missing
+assignment. Nothing moves without approval; use current lookup values and
 backend requirements. Closing a defect or moving its linked story is a
 separate requested change. Record time only when requested, using measured or
 user-supplied duration; preview it rather than guessing or logging silently.
