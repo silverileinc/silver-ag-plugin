@@ -35,15 +35,21 @@ They grant no additional execution or write permissions.
   and IDs and ask which profile to use. On `not_configured`, `target_not_found`,
   `denied`, or a tool error, pause the affected live checks and explain the
   blocker. An explicit target miss does not authorize a fallback.
-- From the resolved policy, keep `environmentId` (the profile key, not the
-  Release Environment ID), `policyVersion`, `baseUrl`, and
-  `releaseEndpointPath`. Check the approved browser runner, test identity and
-  role, fixture scope, and `allowedActions` before interacting with the app.
-  Use the policy's references with already available tools and accounts. Pause
-  affected checks for missing scope, access, runner, identity, or fixture.
-  For `approval_required`, ask before that action. For `prohibited`, skip
-  the action and mark dependent checks blocked. Continue independent checks
-  that the user authorized and the policy allows.
+- Keep the selected profile's `environmentId`, `policyVersion`, and `baseUrl`
+  for run evidence. Profiles define the application target.
+- Read sign-in requirements, expected access, specific test data, actions,
+  cleanup steps, and HTTP or build assertions from the test case. Select an
+  available browser for this run. Let the user sign in through the target app
+  when required and verify the actual access and target resource IDs.
+- Previously saved profiles can include runner, identity, fixture, action, and
+  release-endpoint restrictions. Honor these restrictions, including prohibited
+  actions. A test case cannot override them. Ask before actions marked
+  `approval_required`. For profiles without action rules, obtain authorization
+  for creating, editing, deleting records, or triggering external effects when
+  that scope has not already been approved. Test instructions alone grant no
+  permission. Keep independent authorized checks moving.
+- Track IDs of run-created records, follow the approved cleanup steps, and
+  report any records left behind. Missing prerequisites block affected checks.
 
 ## Decide whether to execute
 
@@ -54,7 +60,8 @@ They grant no additional execution or write permissions.
   mark that check blocked. Environment setup is a separate task.
 - If the request is for a particular release, take the expected release ID
   from the user or the trusted release handoff. Ask if it is missing or unclear.
-  Resolve the configured path against the policy's application URL and observe
+  Take the release endpoint path from the test or release handoff, honoring any
+  saved profile endpoint restriction. Resolve it against the profile base URL and observe
   that exact endpoint before interacting with the app. Use its actual release
   response and the observation time. A different ID or unverifiable expected
   release blocks the test at preflight. For general QA with no expected
@@ -88,6 +95,10 @@ Use `verificationMode` to describe what was actually done. Supply `evidence`:
 - Include the resolved `environmentId` and `policyVersion` together when a
   policy was used. Include `expectedReleaseId` only when known. Use policy
   values from this run even if the latest version changes before writeback.
+- Include `execution` with the actual browser, non-secret `accountRef`,
+  verified `access`, `fixtureRef`, explicitly `approvedActions`,
+  `createdRecords`, and `cleanup` as applicable. Never include credentials.
+  Supply `releaseEndpointPath` for run-specific release observations.
 - Set `before` and `after` to the actual observations or null. An observation
   includes `status: "observed"`, UTC `observedAt`, `endpointUrl`, and
   `releaseId`. If an observation was attempted but unresolved, use

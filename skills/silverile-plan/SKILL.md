@@ -37,9 +37,7 @@ and continue with the supported part of the request without repeated retries.
 
 These tools, and the `map` part of the `specification` section in
 `get_story_for_development`, read the PentaPetal map the person edits.
-`get_feature_specification` and the rest of the `specification` section read
-older Specification data. Do not substitute those
-older records for map decisions or silently reconcile conflicting records.
+A story that was not made from a map behavior has no `map` part.
 
 ## 2. Propose or settle changes when requested
 
