@@ -27,10 +27,12 @@ They grant no additional execution or write permissions.
   cases or QA assignment without changing them. Generate or save test cases
   only when requested and under the tool's write contract.
 - For live QA, use `resolve_testing_target` in that project. Pass an
-  explicit Release Environment name or ID as `targetHint` when provided.
+  explicit QA profile ID or name, or Release Environment name or ID, as
+  `targetHint` when provided. A profile ID selects one profile even when profiles
+  share an environment.
   Without a hint, accept the project default or the only linked profile when
-  the user has authorized live QA. On `ambiguous`, show the candidate names
-  and IDs and ask which one to use. On `not_configured`, `target_not_found`,
+  the user has authorized live QA. On `ambiguous`, show the candidate profile names
+  and IDs and ask which profile to use. On `not_configured`, `target_not_found`,
   `denied`, or a tool error, pause the affected live checks and explain the
   blocker. An explicit target miss does not authorize a fallback.
 - From the resolved policy, keep `environmentId` (the profile key, not the

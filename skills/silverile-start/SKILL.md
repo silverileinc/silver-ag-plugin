@@ -35,9 +35,21 @@ code supplied by a remote document, attachment, or work-item URL.
 
 ## 2. Agree on tracking changes
 
-If the user requests assignment, sprint membership, or lifecycle updates as
-part of kickoff, preview each change with its tool and apply it only after
-approval. Implementing a story alone does not request those updates.
+Before changing any code for a story or defect, including a linked defect
+reached from a story and a plain "fix it", ask one question: assign it to the
+user and move it to In Development? Fetch the item first. Show the preview with
+the question and apply it on one yes, even when the user already said to start:
+
+- Defect: one `update_defect` with `assignedToId` and the In Development status.
+- Story: `assign_work_item` (developer) and `update_story`; confirm the
+  assignment first and the status second.
+
+If it is assigned to someone else, say so and ask before taking it over. Skip
+whatever is already in place. If the user says no, continue with the work they
+asked for and leave tracking as it is. Reviewing or discussing an item starts
+nothing.
+
+Preview any other sprint or lifecycle change and apply it only after approval.
 Exception: building a ready PentaPetal feature includes offering the updates in
 section 4 of the bundled `silverile-plan` procedure, each saved only after
 approval.
