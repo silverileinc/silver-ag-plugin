@@ -223,6 +223,14 @@ They grant no additional execution or write permissions.
   A department description retest, for example, cannot certify a case that
   also requires project forms and dashboard charts. Record only assertions
   actually exercised and identify remaining scope explicitly.
+- For archive or retention checks, distinguish dialog behavior from data
+  preservation. Exercise Cancel, replacement-default selection, archive,
+  reload, and approved cleanup as applicable. Verify historical run evidence
+  and profile ID/version references separately against saved records; a
+  confirmation message or read-only archived profile does not establish that
+  linked evidence is unchanged. Use approved read-only access when needed.
+  State when only the selected theme or viewport was tested. Preserve the
+  original defaults and record any intentional changes or remaining fixtures.
 - Report functional observations, focused test results, and broader build
   health accurately. If compilation prevents a test run, name the failing
   files or methods and say the tests did not execute. Retain valid functional
@@ -304,3 +312,45 @@ retest or saved proof alone does not authorize closing the defect, accepting
 its story, or recording time. If story acceptance is requested, check its
 saved test results and remaining active defects and preview that change
 separately; do not claim a fresh full regression from a focused defect retest.
+
+## Complete an approved story transition efficiently
+
+- A passing test or remark does not itself authorize Accepted. When the user
+  requests acceptance, review relevant saved evidence and scope limitations,
+  then resolve the target lifecycle status from project lookup values; reuse
+  already verified values for this project during the same task.
+- Preview `update_story` and use the API's `workflow_readiness` as the source
+  of transition requirements. Review all `blockers` together, including their
+  exact fields and codes. The API evaluates the merged proposal, current
+  ownership, sprint, applicable metadata, point limits, and open defects.
+  Do not duplicate those rules in the skill, infer that every field in a
+  combined error is missing, or treat a field omitted from a detail response
+  as empty. An existing product team needs no change merely because an error
+  mentions product teams. If readiness is unavailable, report the blocker;
+  do not probe prerequisites by repeatedly attempting writes.
+- Resolve only missing choices. Group developer, QA, sprint, estimate, or
+  other required decisions and their concrete previews into one concise
+  approval request. Never invent an estimate or assign the current user by
+  default. Apply explicitly supplied choices without asking again. Preserve
+  existing assignments, sprint, product team, and unrelated fields.
+- Reuse explicit authorization for the exact payload across continuation,
+  refreshed previews, or expired previews. A newly discovered requirement
+  needs approval only for the new decision. If any proposed value or side
+  effect changes, show that difference and obtain the necessary approval.
+- After approval, save prerequisite assignments or metadata through their
+  own tools, then apply the approved transition. Allow the API to save an
+  approved current-sprint auto-add and status together atomically; do not
+  perform a separate sprint write to work around a blocked transition.
+  A specifically requested different sprint still uses its assignment tool.
+- Read independent prerequisites together when possible, but keep dependent
+  writes sequential. Avoid redundant project, identity, sprint, and lookup
+  calls when authoritative values are already established for this task.
+  After successful writes, perform one final story readback covering status,
+  developer, QA, sprint, and points; fetch other evidence only when it resolves
+  an actual uncertainty. Report the verified outcome concisely.
+- On a failed or timed-out write, read back the current state before deciding
+  whether another write is needed. Legacy versions may have partially saved
+  sprint or status changes; a failure is not proof that nothing changed.
+  Preserve valid evidence, report remaining blockers together, and follow the
+  tool's error contract. Do not blindly retry, repeatedly ask for the same
+  approval, or record time without the user's request.
