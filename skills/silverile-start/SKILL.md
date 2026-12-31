@@ -41,8 +41,10 @@ user and move it to In Development? Fetch the item first. Show the preview with
 the question and apply it on one yes, even when the user already said to start:
 
 - Defect: one `update_defect` with `assignedToId` and the In Development status.
-- Story: `assign_work_item` (developer) and `update_story`; confirm the
-  assignment first and the status second.
+- Story: one `update_story` combining the approved `assignedToId` and status,
+  plus approved QA, points or explicit sprint choices when needed. Preview
+  the merged proposal, ask once, then confirm it once. Do not save separate
+  assignments or estimates before that combined transition.
 
 If it is assigned to someone else, say so and ask before taking it over. Skip
 whatever is already in place. If the user says no, continue with the work they
@@ -54,7 +56,8 @@ Exception: building a ready PentaPetal feature includes offering the updates in
 section 4 of the bundled `silverile-plan` procedure, each saved only after
 approval.
 
-- `assign_work_item` handles developer or QA assignment. Resolve an unknown
+- `update_story` can combine story owners with the transition; `assign_work_item`
+  remains available for standalone story or defect assignments. Resolve an unknown
   assignee by name with `list_project_team_members`; ask when ambiguous.
 - For a requested story move, resolve its actual `statusId` and
   `kanbanStatusId` using `get_lookup_values` with `type="story_status"` (and the
@@ -130,10 +133,10 @@ asking one question, before offering any other work: whether to move it to
 Testing and, if it has no QA assignee, who should test it
 (`list_project_team_members` names the choices). In the same message, say if a
 test case failed or is on hold, or if the code is not committed or deployed,
-because QA may not be able to test it. Then preview the QA assignment and the
-status change, ask once for approval, and confirm the assignment first and the
-status second; a no-QA warning on the status preview is expected until the
-assignment is saved. Do not ask while work is still in progress.
+because QA may not be able to test it. Then preview one `update_story` with the
+approved QA owner when needed and the Testing status, ask once for approval,
+and confirm that merged proposal once. Do not save the QA assignment as a
+separate prerequisite. Do not ask while work is still in progress.
 
 For a finished defect, explain the proposed Fixed or In QA move and any missing
 assignment. Nothing moves without approval; use current lookup values and

@@ -329,19 +329,40 @@ separately; do not claim a fresh full regression from a focused defect retest.
   mentions product teams. If readiness is unavailable, report the blocker;
   do not probe prerequisites by repeatedly attempting writes.
 - Resolve only missing choices. Group developer, QA, sprint, estimate, or
-  other required decisions and their concrete previews into one concise
-  approval request. Never invent an estimate or assign the current user by
-  default. Apply explicitly supplied choices without asking again. Preserve
+  other required decisions into one `update_story` proposal containing the
+  approved `assignedToId`, `qaAssignedToId`, `points`, explicit `sprintId` when
+  chosen, and `statusId` (or an unambiguous Kanban alternative). Resolve user
+  names to verified project-member IDs; use `me` only when the user requested
+  the authenticated account. Omit fields whose existing values should remain.
+  Show that combined preview, its effective owners/sprint and all blockers.
+  Ask once only if that exact proposal has not already been explicitly approved.
+  Never invent an estimate or assign the current user by default. Apply
+  explicitly supplied choices without asking again. Preserve
   existing assignments, sprint, product team, and unrelated fields.
 - Reuse explicit authorization for the exact payload across continuation,
   refreshed previews, or expired previews. A newly discovered requirement
   needs approval only for the new decision. If any proposed value or side
   effect changes, show that difference and obtain the necessary approval.
-- After approval, save prerequisite assignments or metadata through their
-  own tools, then apply the approved transition. Allow the API to save an
-  approved current-sprint auto-add and status together atomically; do not
-  perform a separate sprint write to work around a blocked transition.
-  A specifically requested different sprint still uses its assignment tool.
+  A refreshed preview or a readback is not a new user decision. If a preview
+  expired, reconcile state, refresh the unchanged proposal, and reuse the
+  existing approval; do not ask the same question again.
+- After approval, confirm that same `update_story` once. The API revalidates
+  and saves the owners, points, explicit sprint or approved current-sprint
+  auto-add, and status together. Do not split this approved proposal into
+  `assign_work_item`, points updates, `add_story_to_sprint`, and a status move.
+  Standalone assignment and sprint tools remain for independently requested
+  changes, including defect assignments. Explicit sprint selection requires
+  a status in the combined update; omit sprintId to retain an existing sprint
+  or use the normal current-sprint auto-add.
+- If combined-update capability or readiness is unavailable, stop the write
+  and report the required API/MCP deployment. Never fall back to separately
+  saving prerequisites after a rejected or unsupported combined proposal.
+- Distinguish the single user approval from the tool protocol's preview/save
+  calls and any client permission cards. Do not ask the user to approve each
+  field again or describe execution/wait cards as new decisions. Use concise,
+  distinct progress labels for preview, save, and verification. Honor the
+  host's permission controls; never silently approve or weaken them to hide
+  cards, and do not promise that one conversational approval removes them.
 - Read independent prerequisites together when possible, but keep dependent
   writes sequential. Avoid redundant project, identity, sprint, and lookup
   calls when authoritative values are already established for this task.

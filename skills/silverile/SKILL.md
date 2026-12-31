@@ -116,7 +116,7 @@ Choose only the tool and data needed for the request:
   that no work exists just because one search found nothing.
 - Features for story placement: `list_branches` supplies project Branch IDs
   used as `parentId`. The preview names the Feature. Without an explicit
-  parent, a new story uses the project's Default Branch.
+  parent, a new story uses the project's General Feature.
 - People and lifecycle values: reuse known IDs, or use
   `list_project_team_members` or `get_lookup_values` when a requested operation
   needs unknown IDs. For story statuses use `type="story_status"` and the
