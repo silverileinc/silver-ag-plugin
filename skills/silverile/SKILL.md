@@ -126,13 +126,17 @@ Choose only the tool and data needed for the request:
   when the request needs that history. Read only relevant records.
 - Capturing an idea: `add_idea` when explicitly requested. It can save
   immediately; drafting a story is a separate action.
-- Test details: `get_testcase` or `get_testcases_for_story`. Add or edit test
-  cases only when requested or agreed as part of the workflow. Reuse existing
-  coverage; do not create duplicate cases automatically after creating a story.
+- Test details: `get_testcase` or `get_testcases_for_story`. Edit test cases
+  only when requested or agreed.
+- Test cases for stories: after creating a story, and while implementing one,
+  write the test cases yourself. Read its acceptance criteria (`get_story`) and
+  saved cases (`get_testcases_for_story`) first, write only what covers criteria
+  still missing, and save them with `create_testcases_for_story`. Preview them
+  and save only after approval. Never duplicate existing coverage.
 - Silverile AI generation: `generate_testcases_for_story` only when the user
   asks Silverile AI to generate them. It consumes the company's Silverile AI
-  tokens and can persist cases immediately. Otherwise write requested coverage
-  with the available create-testcase tools and their preview/confirm contract.
+  tokens and can persist cases immediately. Otherwise write the test cases
+  yourself, as above.
 
 ## PentaPetal requirements and evidence
 

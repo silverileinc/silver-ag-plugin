@@ -95,6 +95,10 @@ or repurpose `id` attributes used for labels, anchors, or accessibility.
 
 ## 4. Verify and preserve evidence
 
+For a story, check that every acceptance criterion has a saved test case. Write
+the missing ones yourself (not with Silverile AI), preview them with
+`create_testcases_for_story`, and save them only after approval.
+
 Map the changed behavior to acceptance criteria and existing test cases. Add
 or update appropriate local tests within the implementation scope. Where a test
 covers a Silverile case, include its ID in the test name or a comment, written
